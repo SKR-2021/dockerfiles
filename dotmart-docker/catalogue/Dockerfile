@@ -18,6 +18,7 @@ USER dotmart
 COPY --from=build /opt/server /opt/server
 ENV MONGO="true" \
     MONGO_URL="mongodb://mongodb:27017/catalogue" 
+RUN chown -R dotmart:dotmart /opt/server
 CMD ["node", "server.js"]
 
 
