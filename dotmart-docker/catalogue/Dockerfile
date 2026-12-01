@@ -14,6 +14,7 @@ CMD ["node", "server.js"]
 FROM node:20.20.0-alpine3.23 
 RUN addgroup -S dotmart && adduser -S dotmart -G dotmart
 WORKDIR /opt/server
+USER dotmart
 COPY --from=build /opt/server /opt/server
 ENV MONGO="true" \
     MONGO_URL="mongodb://mongodb:27017/catalogue" 
