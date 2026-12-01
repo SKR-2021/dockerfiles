@@ -1,4 +1,4 @@
-FROM node:20.20.0-alpine3.23
+FROM node:20.20.0-alpine3.23 AS build 
 WORKDIR /opt/server
 COPY package.json .
 COPY *.js .
@@ -8,6 +8,14 @@ ENV MONGO="true" \
 CMD ["node", "server.js"]
 
 
+
+
+
+FROM node:20.20.0-alpine3.23 
+COPY --from=build /opt/server /opt/server
+ENV MONGO="true" \
+    MONGO_URL="mongodb://mongodb:27017/catalogue" 
+CMD ["node", "server.js"]
 
 
 # FROM node:20
