@@ -12,6 +12,7 @@ CMD ["node", "server.js"]
 
 
 FROM node:20.20.0-alpine3.23 
+RUN addgroup -S dotmart && adduser -S dotmart -G dotmart
 WORKDIR /opt/server
 COPY --from=build /opt/server /opt/server
 ENV MONGO="true" \
