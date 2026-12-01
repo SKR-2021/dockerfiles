@@ -1,4 +1,4 @@
-FROM 20.20.0-alpine3.23
+FROM 20.19.5-alpine3.23
 WORKDIR /opt/server
 COPY package.json .
 COPY *.js .
