@@ -20,7 +20,8 @@ ENV MONGO="true" \
     MONGO_URL="mongodb://mongodb:27017/catalogue" 
 RUN chown -R dotmart:dotmart /opt/server
 USER dotmart
-CMD ["node", "server.js"]
+CMD ["server.js"]
+ENTRYPOINT [ "node" ]
 
 
 # FROM node:20
