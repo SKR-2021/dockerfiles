@@ -6,7 +6,7 @@ WORKDIR /opt/server
 COPY package*.json ./
 
 # Install production dependencies
-RUN npm ci --omit=dev
+RUN npm install ci --omit=dev
 
 # Copy application source code
 COPY *.js ./
