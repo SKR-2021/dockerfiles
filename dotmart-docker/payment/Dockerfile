@@ -1,7 +1,9 @@
 # -------- Builder stage --------
 FROM python:3.9.25-alpine3.21 AS builder
-
 WORKDIR /opt/server
+
+# Install C/C++ build tools required by packages such as uWSGI
+RUN apk add --no-cache --virtual .build-deps build-base
 
 # Copy dependency manifest first
 COPY requirements.txt ./
